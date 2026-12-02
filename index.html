@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تقويم ختامي: الحرارة وتدفق الطاقة الحرارية - فيزياء 2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --purple: #6d28d9;
+      --purple-dark: #4c1d95;
+      --purple-soft: #f3e8ff;
+      --yellow: #eab308;
+      --yellow-bright: #facc15;
+      --yellow-soft: #fef9c3;
+      --blue: #1d4ed8;
+      --blue-soft: #dbeafe;
+      --ink: #0f172a;
+      --muted: #475569;
+      --card: #ffffff;
+      --ok-bg: #dcfce7;
+      --ok-border: #16a34a;
+      --bad-bg: #fee2e2;
+      --bad-border: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Cairo", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(109, 40, 217, 0.16), transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(250, 204, 21, 0.22), transparent 42%),
+        radial-gradient(circle at 50% 95%, rgba(29, 78, 216, 0.15), transparent 48%),
+        #f8fafc;
+      color: var(--ink);
+      padding: 24px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 860px;
+    }
+
+    .screen {
+      display: none;
+      background: var(--card);
+      border-radius: 28px;
+      padding: 32px 28px;
+      box-shadow: 0 22px 50px rgba(76, 29, 149, 0.12);
+      border: 2px solid rgba(109, 40, 217, 0.14);
+      animation: popIn 0.35s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-banner {
+      background: linear-gradient(125deg, var(--purple-dark) 0%, var(--purple) 48%, var(--blue) 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 26px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      background: rgba(250, 204, 21, 0.18);
+      border-radius: 50%;
+      top: -55px;
+      left: -55px;
+    }
+
+    .school-pill {
+      display: inline-block;
+      background: var(--yellow-bright);
+      color: var(--purple-dark);
+      font-weight: 900;
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .hero-banner h1 {
+      margin: 6px 0;
+      font-size: 1.85rem;
+      font-weight: 900;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-banner .course {
+      margin: 4px 0 12px;
+      color: var(--yellow-soft);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .teacher-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(4px);
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .motivation-card {
+      background: linear-gradient(90deg, var(--purple-soft) 0%, var(--yellow-soft) 50%, var(--blue-soft) 100%);
+      border-right: 6px solid var(--purple);
+      border-left: 6px solid var(--yellow);
+      border-radius: 16px;
+      padding: 16px 20px;
+      text-align: center;
+      font-weight: 800;
+      color: var(--purple-dark);
+      font-size: 1.04rem;
+      line-height: 1.8;
+      margin-bottom: 22px;
+    }
+
+    .group-box {
+      background: #f8fafc;
+      border: 2px solid #ddd6fe;
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+
+    .group-box label {
+      display: block;
+      font-weight: 800;
+      color: var(--purple-dark);
+      margin-bottom: 8px;
+      font-size: 1.03rem;
+    }
+
+    .group-box input {
+      width: 100%;
+      padding: 13px 16px;
+      border: 2px solid #c4b5fd;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      outline: none;
+      background: #ffffff;
+    }
+
+    .group-box input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+    }
+
+    .quiz-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: linear-gradient(90deg, var(--purple-soft), var(--blue-soft));
+      padding: 12px 18px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      font-weight: 800;
+      color: var(--purple-dark);
+    }
+
+    .q-card {
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 18px;
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      position: relative;
+    }
+
+    .q-card:nth-child(odd) {
+      border-right: 6px solid var(--purple);
+    }
+
+    .q-card:nth-child(even) {
+      border-right: 6px solid var(--blue);
+    }
+
+    .q-badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      background: var(--yellow-bright);
+      color: var(--ink);
+    }
+
+    .q-text {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin: 0 0 14px;
+      line-height: 1.7;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .tf-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 2px solid #e2e8f0;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .option:hover {
+      border-color: var(--purple);
+      background: var(--purple-soft);
+    }
+
+    .option input {
+      accent-color: var(--purple);
+      width: 18px;
+      height: 18px;
+    }
+
+    .option.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: #14532d;
+    }
+
+    .option.wrong {
+      background: var(--bad-bg);
+      border-color: var(--bad-border);
+      color: #7f1d1d;
+    }
+
+    .feedback {
+      display: none;
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.93rem;
+      line-height: 1.6;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.ok {
+      background: var(--ok-bg);
+      color: #14532d;
+    }
+
+    .feedback.bad {
+      background: var(--bad-bg);
+      color: #7f1d1d;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 15px;
+      padding: 14px 24px;
+      font-size: 1.03rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-purple-blue {
+      background: linear-gradient(135deg, var(--purple) 0%, var(--blue) 100%);
+      color: #ffffff;
+      width: 100%;
+      box-shadow: 0 10px 22px rgba(109, 40, 217, 0.25);
+    }
+
+    .btn-yellow {
+      background: linear-gradient(135deg, var(--yellow-bright) 0%, #f59e0b 100%);
+      color: var(--purple-dark);
+      box-shadow: 0 10px 20px rgba(234, 179, 8, 0.3);
+    }
+
+    .btn-light {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .btn-row .btn {
+      flex: 1;
+      min-width: 190px;
+    }
+
+    .err {
+      display: none;
+      color: #dc2626;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 12px;
+      font-size: 0.94rem;
+    }
+
+    .cert-canvas-wrap {
+      margin: 18px 0;
+      text-align: center;
+    }
+
+    canvas#certCanvas {
+      width: 100%;
+      max-width: 780px;
+      height: auto;
+      border-radius: 20px;
+      box-shadow: 0 18px 40px rgba(76, 29, 149, 0.2);
+      border: 3px solid var(--yellow);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- الشاشة الرئيسية -->
+    <section class="screen active" id="startScreen">
+      <div class="hero-banner">
+        <div class="school-pill">المدرسة الثانوية الخامسة</div>
+        <h1>تقويم ختامي: الحرارة وتدفق الطاقة الحرارية</h1>
+        <p class="course">مقرر فيزياء 2</p>
+        <div class="teacher-chip">✨ المعلمة / فائزة الغامدي</div>
+      </div>
+
+      <div class="motivation-card">
+        ⚡ «بروح الفريق وتألّق العقول نصنع الإبداع؛ انطلقن بثقة وحماس نحو القمة، فكل خطوة في عالم الفيزياء تفتح باباً جديداً للتميّز!» ⚡
+      </div>
+
+      <div class="group-box">
+        <label for="groupNameInput">🏷️ اسم المجموعة المشاركة:</label>
+        <input type="text" id="groupNameInput" placeholder="اكتبي اسم المجموعة هنا..." />
+      </div>
+
+      <p class="err" id="startErr">يرجى كتابة اسم المجموعة أولاً للبدء في التقويم الختامي.</p>
+
+      <button type="button" class="btn btn-purple-blue" id="startQuizBtn">ابدئي التقويم الختامي 🚀</button>
+    </section>
+
+    <!-- شاشة الأسئلة -->
+    <section class="screen" id="quizScreen">
+      <div class="quiz-header-bar">
+        <span>👥 المجموعة: <strong id="groupBadgeText"></strong></span>
+        <span>🔥 الحرارة وتدفق الطاقة الحرارية</span>
+        <span>📘 فيزياء 2</span>
+      </div>
+
+      <form id="quizForm">
+        <!-- السؤال 1 -->
+        <div class="q-card" data-q="q1">
+          <span class="q-badge">السؤال الأول • صح أم خطأ</span>
+          <p class="q-text">1. تنتقل الحرارة من الأبرد إلى الأسخن.</p>
+          <div class="options tf-grid">
+            <label class="option"><input type="radio" name="q1" value="true" /> صح</label>
+            <label class="option"><input type="radio" name="q1" value="false" /> خطأ</label>
+          </div>
+          <div class="feedback" id="fb-q1"></div>
+        </div>
+
+        <!-- السؤال 2 -->
+        <div class="q-card" data-q="q2">
+          <span class="q-badge">السؤال الثاني • صح أم خطأ</span>
+          <p class="q-text">2. تكون الحرارة موجبة عندما تكتسب طاقة حرارية.</p>
+          <div class="options tf-grid">
+            <label class="option"><input type="radio" name="q2" value="true" /> صح</label>
+            <label class="option"><input type="radio" name="q2" value="false" /> خطأ</label>
+          </div>
+          <div class="feedback" id="fb-q2"></div>
+        </div>
+
+        <!-- السؤال 3 -->
+        <div class="q-card" data-q="q3">
+          <span class="q-badge">السؤال الثالث • اختيار من متعدد</span>
+          <p class="q-text">3. ما تعريف الحمل الحراري؟</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q3" value="a" /> انتقال الطاقة الحرارية عن طريق حركة الموائع نتيجة اختلاف درجة الحرارة.</label>
+            <label class="option"><input type="radio" name="q3" value="b" /> انتقال الطاقة الحرارية عبر تصادم الجسيمات في المواد الصلبة فقط دون حركة الموائع.</label>
+            <label class="option"><input type="radio" name="q3" value="c" /> انتقال الطاقة الحرارية عبر الفراغ دون وجود أي جسيمات أو موجات.</label>
+          </div>
+          <div class="feedback" id="fb-q3"></div>
+        </div>
+
+        <!-- السؤال 4 -->
+        <div class="q-card" data-q="q4">
+          <span class="q-badge">السؤال الرابع • اختيار من متعدد</span>
+          <p class="q-text">4. أي العبارات التالية تصف الإشعاع الحراري بدقة؟</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q4" value="a" /> انتقال الطاقة الحرارية بالموجات الكهرومغناطيسية، ويمكنه الانتقال عبر الفراغ.</label>
+            <label class="option"><input type="radio" name="q4" value="b" /> انتقال الحرارة في السوائل فقط عند غليانها.</label>
+            <label class="option"><input type="radio" name="q4" value="c" /> انتقال الحرارة بالتلامس المباشر بين الأجسام الصلبة.</label>
+          </div>
+          <div class="feedback" id="fb-q4"></div>
+        </div>
+
+        <p class="err" id="quizErr">يرجى الإجابة على جميع الأسئلة الأربعة أولاً.</p>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-purple-blue" id="checkBtn">تحقق من الإجابات وإعداد الشهادة 🏆</button>
+          <button type="button" class="btn btn-yellow" id="openCertBtn" style="display: none;">عرض شهادة الشكر 📜</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- شاشة شهادة الشكر -->
+    <section class="screen" id="certScreen">
+      <div style="text-align: center;">
+        <span class="school-pill" style="background: var(--purple-soft); color: var(--purple-dark);">فيزياء 2</span>
+        <h2 style="color: var(--purple-dark); margin: 8px 0 0; font-weight: 900;">شهادة الشكر والتقدير</h2>
+      </div>
+
+      <div class="cert-canvas-wrap">
+        <canvas id="certCanvas" width="1240" height="880"></canvas>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-yellow" id="downloadCertBtn">تنزيل شهادة الشكر (PNG) ⬇️</button>
+        <button type="button" class="btn btn-light" id="againBtn">بدء تقويم جديد 🔄</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const startScreen = document.getElementById("startScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const certScreen = document.getElementById("certScreen");
+
+    const groupInput = document.getElementById("groupNameInput");
+    const startErr = document.getElementById("startErr");
+    const quizErr = document.getElementById("quizErr");
+
+    let groupName = "";
+    let score = 0;
+
+    const answerKey = {
+      q1: {
+        correct: "false",
+        msg: "خطأ؛ لأن الحرارة تنتقل تلقائياً من الجسم الأسخن إلى الجسم الأبرد."
+      },
+      q2: {
+        correct: "true",
+        msg: "صح؛ تكون كمية الحرارة موجبة عندما يكتسب النظام طاقة حرارية."
+      },
+      q3: {
+        correct: "a",
+        msg: "صحيح! الحمل الحراري ينقل الطاقة عبر حركة الموائع نتيجة اختلاف درجة الحرارة."
+      },
+      q4: {
+        correct: "a",
+        msg: "صحيح! الإشعاع الحراري ينتقل بالموجات الكهرومغناطيسية ولا يحتاج لوسط مادي."
+      }
+    };
+
+    function switchScreen(target) {
+      [startScreen, quizScreen, certScreen].forEach((sc) => sc.classList.remove("active"));
+      target.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("startQuizBtn").addEventListener("click", () => {
+      const val = groupInput.value.trim();
+      if (!val) {
+        startErr.style.display = "block";
+        return;
+      }
+      startErr.style.display = "none";
+      groupName = val;
+      document.getElementById("groupBadgeText").textContent = groupName;
+      switchScreen(quizScreen);
+    });
+
+    document.getElementById("quizForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const qs = ["q1", "q2", "q3", "q4"];
+      const complete = qs.every((q) => document.querySelector(`input[name="${q}"]:checked`));
+
+      if (!complete) {
+        quizErr.style.display = "block";
+        return;
+      }
+
+      quizErr.style.display = "none";
+      score = 0;
+
+      qs.forEach((q) => {
+        const card = document.querySelector(`.q-card[data-q="${q}"]`);
+        const chosen = document.querySelector(`input[name="${q}"]:checked`);
+        const fb = document.getElementById(`fb-${q}`);
+        const rightVal = answerKey[q].correct;
+
+        card.querySelectorAll(".option").forEach((lbl) => {
+          lbl.classList.remove("correct", "wrong");
+          const inp = lbl.querySelector("input");
+          inp.disabled = true;
+          if (inp.value === rightVal) {
+            lbl.classList.add("correct");
+          }
+        });
+
+        fb.classList.add("show");
+        if (chosen.value === rightVal) {
+          score++;
+          fb.className = "feedback show ok";
+          fb.textContent = "أحسنتن! " + answerKey[q].msg;
+        } else {
+          chosen.closest(".option").classList.add("wrong");
+          fb.className = "feedback show bad";
+          fb.textContent = "غير صحيح. " + answerKey[q].msg;
+        }
+      });
+
+      document.getElementById("checkBtn").style.display = "none";
+      document.getElementById("openCertBtn").style.display = "inline-flex";
+      renderCertificate();
+    });
+
+    document.getElementById("openCertBtn").addEventListener("click", () => {
+      switchScreen(certScreen);
+    });
+
+    function renderCertificate() {
+      const canvas = document.getElementById("certCanvas");
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+
+      const bgGrad = ctx.createLinearGradient(0, 0, w, h);
+      bgGrad.addColorStop(0, "#f3e8ff");
+      bgGrad.addColorStop(0.5, "#fefce8");
+      bgGrad.addColorStop(1, "#dbeafe");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = "rgba(109, 40, 217, 0.08)";
+      ctx.beginPath();
+      ctx.arc(140, 140, 130, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "rgba(250, 204, 21, 0.16)";
+      ctx.beginPath();
+      ctx.arc(w - 130, 150, 140, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "rgba(29, 78, 216, 0.09)";
+      ctx.beginPath();
+      ctx.arc(w - 150, h - 130, 145, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = "#6d28d9";
+      ctx.lineWidth = 14;
+      ctx.strokeRect(26, 26, w - 52, h - 52);
+
+      ctx.strokeStyle = "#eab308";
+      ctx.lineWidth = 7;
+      ctx.strokeRect(46, 46, w - 92, h - 92);
+
+      ctx.strokeStyle = "#1d4ed8";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(62, 62, w - 124, h - 124);
+
+      ctx.textAlign = "center";
+
+      ctx.fillStyle = "#4c1d95";
+      ctx.font = "bold 28px Cairo, sans-serif";
+      ctx.fillText("المدرسة الثانوية الخامسة • مقرر فيزياء 2", w / 2, 122);
+
+      ctx.fillStyle = "#1d4ed8";
+      ctx.beginPath();
+      ctx.roundRect(w / 2 - 290, 148, 580, 82, 24);
+      ctx.fill();
+
+      ctx.fillStyle = "#facc15";
+      ctx.font = "bold 46px Amiri, Cairo, serif";
+      ctx.fillText("شهادة شكر وتقدير", w / 2, 204);
+
+      ctx.fillStyle = "#1e293b";
+      ctx.font = "bold 26px Cairo, sans-serif";
+      ctx.fillText("تتقدم معلمة مادة الفيزياء بخالص الشكر والتقدير إلى:", w / 2, 290);
+
+      ctx.fillStyle = "#6d28d9";
+      ctx.font = "bold 48px Cairo, sans-serif";
+      ctx.fillText(`مجموعة: ${groupName}`, w / 2, 362);
+
+      ctx.fillStyle = "#334155";
+      ctx.font = "bold 25px Cairo, sans-serif";
+      ctx.fillText("نظير تميّزها وتفاعلها في التقويم الختامي لدرس:", w / 2, 425);
+
+      ctx.fillStyle = "#1d4ed8";
+      ctx.font = "bold 30px Cairo, sans-serif";
+      ctx.fillText("«الحرارة وتدفق الطاقة الحرارية»", w / 2, 475);
+
+      ctx.fillStyle = "#facc15";
+      ctx.strokeStyle = "#6d28d9";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.roundRect(w / 2 - 220, 512, 440, 82, 22);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#4c1d95";
+      ctx.font = "bold 34px Cairo, sans-serif";
+      ctx.fillText(`الدرجة: ${score} من 4`, w / 2, 565);
+
+      ctx.fillStyle = "#1d4ed8";
+      ctx.font = "bold 25px Cairo, sans-serif";
+      ctx.fillText("معلمة المادة", 290, 695);
+
+      ctx.fillStyle = "#4c1d95";
+      ctx.font = "bold 30px Cairo, sans-serif";
+      ctx.fillText("أ / فائزة الغامدي", 290, 740);
+
+      ctx.fillStyle = "#6d28d9";
+      ctx.beginPath();
+      ctx.arc(w - 290, 718, 62, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = "#facc15";
+      ctx.lineWidth = 5;
+      ctx.stroke();
+
+      ctx.fillStyle = "#facc15";
+      ctx.font = "bold 21px Cairo, sans-serif";
+      ctx.fillText("فيزياء 2", w - 290, 712);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 19px Cairo, sans-serif";
+      ctx.fillText("إبداع وتميّز", w - 290, 738);
+    }
+
+    document.getElementById("downloadCertBtn").addEventListener("click", () => {
+      const canvas = document.getElementById("certCanvas");
+      const link = document.createElement("a");
+      link.download = `شهادة-شكر-${groupName || "المجموعة"}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    });
+
+    document.getElementById("againBtn").addEventListener("click", () => {
+      document.getElementById("quizForm").reset();
+      groupInput.value = "";
+      document.querySelectorAll(".option").forEach((lbl) => {
+        lbl.classList.remove("correct", "wrong");
+        lbl.querySelector("input").disabled = false;
+      });
+      document.querySelectorAll(".feedback").forEach((fb) => {
+        fb.className = "feedback";
+        fb.textContent = "";
+      });
+      document.getElementById("checkBtn").style.display = "inline-flex";
+      document.getElementById("openCertBtn").style.display = "none";
+      switchScreen(startScreen);
+    });
+  </script>
+</body>
+</html>
